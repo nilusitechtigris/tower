@@ -1,0 +1,146 @@
+.connect {
+  display: grid;
+  gap: var(--s6);
+  max-width: 1040px;
+  padding: var(--s5) var(--s6) var(--s7);
+}
+
+.connect-head {
+  display: grid;
+  gap: var(--s2);
+}
+
+.connect-lede {
+  max-width: 68ch;
+  color: var(--ink-2);
+}
+
+.connect-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--s3);
+  max-width: 640px;
+}
+
+.connect-fields label {
+  display: grid;
+  gap: var(--s1);
+}
+
+.connect-writes,
+.connect-security {
+  margin: 0;
+  padding-inline-start: 1.1em;
+  display: grid;
+  gap: var(--s2);
+  max-width: 72ch;
+  color: var(--ink-2);
+}
+
+.connect-writes code,
+.connect-security code,
+.connect-option code {
+  color: var(--ink);
+}
+
+.connect-mcp {
+  display: grid;
+  gap: var(--s2);
+  margin-top: var(--s3);
+}
+
+.connect-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-ctl);
+}
+
+.connect-table {
+  font-size: var(--t-sm);
+}
+
+.connect-table th[scope='row'] {
+  font-size: var(--t-sm);
+  color: var(--ink);
+  border-bottom-color: var(--rule);
+  white-space: nowrap;
+}
+
+.connect-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.connect-table td {
+  color: var(--ink-2);
+}
+
+.connect-agents td {
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.connect-person {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  color: var(--ink);
+}
+
+.connect-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.connect-options {
+  display: grid;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-ctl);
+}
+
+.connect-option {
+  display: grid;
+  gap: var(--s2);
+  padding: var(--s4);
+}
+
+.connect-option + .connect-option {
+  border-top: 1px solid var(--rule);
+}
+
+.connect-option[data-active='true'] {
+  background: var(--clear-wash);
+}
+
+.connect-option[data-active='true'] .dim {
+  color: var(--ink);
+}
+
+.connect-option-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.connect-option p {
+  max-width: 72ch;
+}
+
+.connect-note {
+  max-width: 72ch;
+}
+
+.connect-note code {
+  color: var(--ink-2);
+}
+
+@media (max-width: 900px) {
+  .connect {
+    padding: var(--s4);
+  }
+
+  .connect-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

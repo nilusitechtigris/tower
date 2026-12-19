@@ -1,0 +1,12 @@
+node_modules
+dist
+dist-demo
+data
+.env
+.tower.json
+.claude/
+docs/swarm/
+demo-repo/.claude/
+demo-repo/.cursor/
+demo-repo/.mcp.json
+.DS_Store

@@ -1,0 +1,255 @@
+.channel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 1040px;
+  padding: var(--s5) var(--s6) 0;
+}
+
+.channel-head,
+.channel-composer {
+  margin-inline: calc(-1 * var(--s3));
+}
+
+.channel-head {
+  display: grid;
+  gap: var(--s2);
+  padding: 0 var(--s3) var(--s3);
+  border-bottom: 1px solid var(--rule);
+}
+
+.channel-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: var(--s2);
+}
+
+.channel-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 3px 10px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-ctl);
+  background: var(--sunk);
+  color: var(--ink-2);
+  font-size: var(--t-xs);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background var(--dur-1) var(--ease-out),
+    color var(--dur-1) var(--ease-out),
+    border-color var(--dur-1) var(--ease-out),
+    transform var(--dur-1) var(--ease-out);
+}
+
+.channel-chip:hover {
+  border-color: var(--ink-3);
+  color: var(--ink);
+}
+
+.channel-chip:active {
+  transform: translateY(1px);
+}
+
+.channel-chip[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+  color: var(--accent);
+}
+
+.channel-chip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.channel-chip-count {
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+.channel-chip[aria-pressed='true'] .channel-chip-count {
+  color: inherit;
+}
+
+.channel-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.channel-empty {
+  padding-top: var(--s5);
+}
+
+.channel-stream {
+  flex: 1;
+  min-height: 0;
+  margin: 0 calc(-1 * var(--s3));
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.channel-item + .channel-item {
+  border-top: 1px solid var(--rule);
+}
+
+.channel-message {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: var(--s3);
+  padding: var(--s3);
+}
+
+.channel-message-body {
+  display: grid;
+  gap: 2px;
+}
+
+.channel-message-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s1) var(--s2);
+}
+
+.channel-message-name {
+  font-weight: 700;
+}
+
+.channel-via {
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+  white-space: nowrap;
+}
+
+.channel-message-text,
+.channel-event-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 72ch;
+}
+
+.channel-event {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 2px var(--s3);
+  padding: var(--s2) var(--s3);
+  font-size: var(--t-sm);
+}
+
+.channel-event-body {
+  display: grid;
+  gap: 2px;
+}
+
+.channel-event-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s1) var(--s2);
+}
+
+.channel-event[data-kind='handoff'] {
+  background: var(--strip-blue);
+}
+
+.channel-event[data-kind='dispatch'] {
+  background: var(--strip-buff);
+}
+
+.channel-event[data-kind='alert'] {
+  background: var(--conflict-wash);
+}
+
+.channel-event-kind {
+  color: var(--ink-2);
+  font-size: var(--t-xs);
+  font-weight: 700;
+}
+
+.channel-event[data-kind='alert'] .channel-event-kind {
+  color: var(--conflict);
+}
+
+.channel-event-who {
+  font-weight: 700;
+}
+
+.channel-event-to,
+.channel-event .ago {
+  color: var(--ink-2);
+}
+
+.channel-jump {
+  position: absolute;
+  inset-block-end: var(--s3);
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  box-shadow: var(--shadow-pop);
+}
+
+.channel-composer {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) auto;
+  grid-template-areas:
+    'to text send'
+    'hint hint hint';
+  align-items: end;
+  gap: var(--s2) var(--s3);
+  padding: var(--s3) var(--s3) var(--s4);
+  border-top: 1px solid var(--rule-strong);
+}
+
+.channel-to {
+  grid-area: to;
+  display: grid;
+  gap: var(--s1);
+}
+
+.channel-text {
+  grid-area: text;
+  min-height: 56px;
+  max-height: 40vh;
+}
+
+.channel-send {
+  grid-area: send;
+}
+
+.channel-hint,
+.channel-error {
+  grid-area: hint;
+}
+
+.channel-error {
+  color: var(--conflict);
+  font-size: var(--t-xs);
+}
+
+@media (max-width: 900px) {
+  .channel {
+    padding: var(--s4) var(--s4) 0;
+  }
+
+  .channel-composer {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'to to'
+      'text send'
+      'hint hint';
+  }
+
+  .channel-event {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
